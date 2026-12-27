@@ -1,0 +1,73 @@
+/* app.css - starter styles. Change anything you like. */
+:root {
+  --plum: #3b1f4a;
+  --plum-soft: #efe6f5;
+  --coral: #e0674f;
+  --ink: #1f1630;
+  --muted: #5d5468;
+  --line: #d9d0e0;
+  --radius: 12px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: #faf7fc; }
+.wrap { max-width: 56rem; margin: 0 auto; padding: 0 1rem; }
+
+.site-header { background: var(--plum); padding: .75rem 1rem; }
+.brand { color: #fff; font-weight: 700; text-decoration: none; }
+.brand small { font-weight: 400; opacity: .8; }
+
+h1 { margin: 1.25rem 0 .25rem; }
+.lead { color: var(--muted); margin-top: 0; }
+
+.search {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: .75rem;
+  align-items: end;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+.field { display: flex; flex-direction: column; gap: .25rem; }
+label { font-weight: 600; }
+select, input, button { font: inherit; }
+select, input { padding: .5rem; border: 1px solid #9a8fa6; border-radius: 8px; background: #fff; }
+button { cursor: pointer; border-radius: 8px; padding: .55rem 1rem; border: 1px solid var(--plum); background: #fff; color: var(--plum); }
+button.primary { background: var(--plum); color: #fff; grid-column: 1 / -1; justify-self: start; }
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
+
+.results { margin: 1.5rem 0; }
+.results pre { background: #fff; border: 1px dashed var(--line); padding: 1rem; overflow: auto; }
+
+.site-footer { color: var(--muted); font-size: .875rem; padding-bottom: 2rem; }
+
+
+/* Journey results and accessible controls */
+.page-title { font-size: 1.25rem; font-weight: 650; margin: 0 0 .4rem; }
+.search select, .search input, .search button { min-height: 44px; width: 100%; }
+.search .swap { min-width: 5rem; }
+.results-heading { font-size: 1.2rem; line-height: 1.4; margin: 0 0 1rem; padding: .9rem 1rem; background: var(--plum-soft); border-radius: var(--radius); }
+.legs { padding-left: 1.5rem; display: grid; gap: .75rem; }
+.leg { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: .8rem 1rem; }
+.leg h3 { margin: 0 0 .35rem; }
+.leg p { margin: .2rem 0; }
+.change { margin: 0; padding: .2rem .5rem; color: var(--muted); font-weight: 600; }
+.alerts { margin-top: 1rem; padding: .75rem 1rem; border-left: 4px solid var(--coral); background: #fff; border-radius: 6px; }
+.alerts h3 { margin: 0; }
+.copy-tools { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; margin: 1rem 0 2rem; }
+.copy-fallback { width: min(100%, 34rem); min-height: 44px; }
+button:hover { filter: brightness(.97); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
+
+@media (max-width: 600px) {
+  .wrap { padding-left: .75rem; padding-right: .75rem; }
+  .search { grid-template-columns: 1fr; padding: .8rem; }
+  .search .swap { width: 100%; }
+  button.primary { grid-column: auto; width: 100%; }
+  .results-heading { overflow-wrap: anywhere; }
+}
